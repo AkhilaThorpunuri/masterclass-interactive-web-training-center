@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CrewAI Crews - Interactive Simulator &amp; Live Demo Lab | Tinitiate MasterClass Academy</title>
+  <title>CrewAI Pictorial Visual Dashboard | Tinitiate MasterClass Academy</title>
   <link rel="icon" type="image/png" href="../../favicon.png">
   <link rel="stylesheet" href="../../assets/css/master-global-layout.css">
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="crewai-visualizer.css">
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
 </head>
 <body class="theme-dark">
-  <canvas id="rog-connection-canvas" aria-hidden="true"></canvas>
 
   <!-- Master Top Navigation Bar -->
   <header class="master-top-nav">
@@ -778,131 +778,91 @@
       </div>
     </header>
 
-  <main class="page-main-wrap" style="max-width:1400px;margin:0 auto;padding:32px 24px;">
-    
-    <!-- Simulator Title Header -->
-    <div style="margin-bottom:28px;">
-      <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
-        <span style="font-size:0.75rem;font-weight:800;color:#a855f7;background:rgba(255,255,255,0.06);padding:4px 12px;border-radius:20px;border:1px solid #a855f744;">
-          LIVE LAB &bull; ARCHITECTURAL SIMULATOR
-        </span>
-        <span style="font-size:0.75rem;font-weight:700;color:#10b981;background:rgba(16,185,129,0.12);padding:4px 12px;border-radius:20px;">
-          Telemetry Connected
-        </span>
+  <main class="cv-shell">
+
+    <!-- Hero -->
+    <section class="cv-hero">
+      <div>
+        <div class="cv-hero-badges">
+          <span class="cv-pill">CrewAI MasterClass &bull; Pictorial Architecture Studio</span>
+          <span class="cv-pill live">8 Animated Visual Scenes</span>
+        </div>
+        <h1>CrewAI Interactive Pictorial Dashboard</h1>
+        <p>Watch visually how CrewAI agents think, call tools, pass task context, run in parallel, delegate hierarchically, query RAG &amp; MCP, route Flows with HITL, and self-correct through Guardrails &amp; MLflow.</p>
       </div>
-      <h1 style="font-size:2.2rem;font-weight:800;color:#ffffff;margin:0 0 8px 0;">
-        CrewAI Crew Execution Simulator
-      </h1>
-      <p style="font-size:1rem;color:#cbd5e1;margin:0;">
-        Watch a manager agent delegate tasks to researcher and writer agents, pass context between tasks, and review the final output.
-      </p>
-    </div>
+      <div class="cv-hero-actions">
+        <label class="cv-domain-select">
+          <span>Domain:</span>
+          <select id="cv-domain" aria-label="Select industry domain">
+            <option value="banking" selected>Banking</option>
+            <option value="retail">Retail</option>
+            <option value="medical">Medical</option>
+            <option value="education">Education</option>
+          </select>
+        </label>
+        <a href="index.html" class="cv-btn">&larr; CrewAI Roadmap</a>
+      </div>
+    </section>
 
-<!-- Simulator Workspace Grid -->
-    <div style="display:grid;grid-template-columns:1fr 380px;gap:24px;margin-bottom:40px;">
-      
-      <!-- Left Column: Visual Execution Canvas -->
-      <div style="background:rgba(15,23,42,0.85);border:1px solid rgba(255,255,255,0.1);border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:20px;">
-        
-        <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,0.08);padding-bottom:14px;">
-          <h3 style="font-size:1.1rem;font-weight:700;color:#ffffff;margin:0;display:flex;align-items:center;gap:8px;">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#a855f7" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
-            <span>Live Architectural Execution Flow</span>
-          </h3>
-          <span id="sim-status-badge" style="font-size:0.75rem;font-weight:700;color:#38bdf8;background:rgba(56,189,248,0.12);padding:3px 10px;border-radius:12px;">
-            IDLE / READY
-          </span>
-        </div>
+    <!-- 8 Concept Scene Selector Tabs -->
+    <nav class="cv-tabs" id="cv-tabs" aria-label="CrewAI visual concepts"></nav>
 
-        <!-- Interactive Diagram Steps -->
-        <div style="display:flex;flex-direction:column;gap:10px;">
-<div class="sim-step-node" id="step-node-0" style="display:flex;align-items:center;gap:12px;padding:12px 16px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:10px;transition:all 0.2s ease;">
-      <div class="sim-step-num" style="width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:center;font-size:0.8rem;font-weight:800;color:#cbd5e1;">01</div>
-      <div style="font-size:0.9rem;font-weight:600;color:#f1f5f9;">Crew Kicked Off with Inputs (topic, audience)</div>
-    </div>
-<div class="sim-step-node" id="step-node-1" style="display:flex;align-items:center;gap:12px;padding:12px 16px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:10px;transition:all 0.2s ease;">
-      <div class="sim-step-num" style="width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:center;font-size:0.8rem;font-weight:800;color:#cbd5e1;">02</div>
-      <div style="font-size:0.9rem;font-weight:600;color:#f1f5f9;">Manager Agent Delegates Research Task</div>
-    </div>
-<div class="sim-step-node" id="step-node-2" style="display:flex;align-items:center;gap:12px;padding:12px 16px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:10px;transition:all 0.2s ease;">
-      <div class="sim-step-num" style="width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:center;font-size:0.8rem;font-weight:800;color:#cbd5e1;">03</div>
-      <div style="font-size:0.9rem;font-weight:600;color:#f1f5f9;">Researcher Agent Uses Search Tool & Returns Findings</div>
-    </div>
-<div class="sim-step-node" id="step-node-3" style="display:flex;align-items:center;gap:12px;padding:12px 16px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:10px;transition:all 0.2s ease;">
-      <div class="sim-step-num" style="width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:center;font-size:0.8rem;font-weight:800;color:#cbd5e1;">04</div>
-      <div style="font-size:0.9rem;font-weight:600;color:#f1f5f9;">Writer Agent Drafts Report from Task Context</div>
-    </div>
-<div class="sim-step-node" id="step-node-4" style="display:flex;align-items:center;gap:12px;padding:12px 16px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:10px;transition:all 0.2s ease;">
-      <div class="sim-step-num" style="width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:center;font-size:0.8rem;font-weight:800;color:#cbd5e1;">05</div>
-      <div style="font-size:0.9rem;font-weight:600;color:#f1f5f9;">Manager Reviews Output -> Crew Returns Final Result</div>
-    </div>
-        </div>
+    <!-- Main 2-Column Visual Workspace -->
+    <section class="cv-workspace">
 
-        <!-- Metrics Dashboard -->
-        <div style="display:grid;grid-template-columns:repeat(3, 1fr);gap:12px;margin-top:12px;padding-top:16px;border-top:1px solid rgba(255,255,255,0.08);">
-          <div style="background:rgba(255,255,255,0.02);padding:12px;border-radius:8px;border:1px solid rgba(255,255,255,0.05);">
-            <span style="font-size:0.75rem;color:#94a3b8;display:block;">Latency</span>
-            <span id="metric-latency" style="font-size:1.2rem;font-weight:800;color:#10b981;">0 ms</span>
+      <!-- Left: Animated Pictorial SVG Canvas -->
+      <div class="cv-stage-card">
+        <div class="cv-stage-bar">
+          <div class="cv-stage-title">
+            <span class="cv-dot"></span>
+            <div>
+              <h2 id="cv-scene-title">Agent Anatomy &amp; ReAct Loop</h2>
+              <div class="cv-stage-sub" id="cv-scene-sub">Interactive pictorial simulation</div>
+            </div>
           </div>
-          <div style="background:rgba(255,255,255,0.02);padding:12px;border-radius:8px;border:1px solid rgba(255,255,255,0.05);">
-            <span style="font-size:0.75rem;color:#94a3b8;display:block;">Throughput</span>
-            <span id="metric-throughput" style="font-size:1.2rem;font-weight:800;color:#38bdf8;">0 req/s</span>
-          </div>
-          <div style="background:rgba(255,255,255,0.02);padding:12px;border-radius:8px;border:1px solid rgba(255,255,255,0.05);">
-            <span style="font-size:0.75rem;color:#94a3b8;display:block;">State Checkpoint</span>
-            <span id="metric-state" style="font-size:1.2rem;font-weight:800;color:#c084fc;">Clean</span>
+          <div class="cv-controls">
+            <button type="button" class="cv-btn primary" id="cv-play-btn">&#9654; Play Animation</button>
+            <button type="button" class="cv-btn" id="cv-step-btn">&#9197; Step</button>
+            <button type="button" class="cv-btn danger" id="cv-reset-btn">&#8634; Reset</button>
+            <select id="cv-speed" class="cv-btn" aria-label="Playback speed" style="background:#0f172a;">
+              <option value="0.6">0.6x</option>
+              <option value="1" selected>1x</option>
+              <option value="1.8">1.8x</option>
+            </select>
           </div>
         </div>
 
+        <div class="cv-extra-bar" id="cv-extra-bar" hidden></div>
+
+        <div class="cv-canvas-wrap">
+          <svg id="cv-svg" class="cv-svg" viewBox="0 0 960 450" role="img" aria-label="Pictorial CrewAI architecture diagram"></svg>
+        </div>
+
+        <div class="cv-callout">
+          <span class="cv-step-badge" id="cv-step-badge">READY</span>
+          <div class="cv-callout-text" id="cv-callout-text">Click <strong>Play Animation</strong> to watch CrewAI agents in action.</div>
+        </div>
       </div>
 
-      <!-- Right Column: Control Panel & Telemetry Stream -->
-      <div style="display:flex;flex-direction:column;gap:20px;">
-        
-        <!-- Controls Card -->
-        <div style="background:rgba(15,23,42,0.85);border:1px solid rgba(255,255,255,0.1);border-radius:16px;padding:24px;">
-          <h3 style="font-size:1.05rem;font-weight:700;color:#ffffff;margin:0 0 16px 0;">Simulator Controls</h3>
-          
-          <div style="display:flex;flex-direction:column;gap:12px;">
-            <button type="button" onclick="runSimulation()" id="btn-run" style="width:100%;padding:12px;border-radius:10px;background:linear-gradient(135deg, #7c3aed, #4f46e5);border:none;color:#fff;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 8px 20px rgba(124,58,237,0.4);">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-              <span>Execute End-to-End Simulation</span>
-            </button>
-            <button type="button" onclick="stepSimulation()" id="btn-step" style="width:100%;padding:10px;border-radius:10px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.15);color:#f1f5f9;font-weight:600;cursor:pointer;">
-              Step-by-Step Inspection
-            </button>
-            <button type="button" onclick="resetSimulation()" id="btn-reset" style="width:100%;padding:10px;border-radius:10px;background:transparent;border:1px solid rgba(239,68,68,0.3);color:#fca5a5;font-weight:600;cursor:pointer;">
-              Reset Architecture State
-            </button>
+      <!-- Right: Live Action & Payload Inspector -->
+      <aside class="cv-side">
+        <div class="cv-panel">
+          <h3><span>Live Action Inspector</span><span style="color:#34d399;font-size:0.7rem;">LIVE</span></h3>
+          <div class="cv-kv-grid">
+            <div class="cv-kv"><span>Active Actor</span><strong id="cv-kv-actor">Standby</strong></div>
+            <div class="cv-kv"><span>Current Action</span><strong id="cv-kv-action">Press Play</strong></div>
           </div>
+          <div style="font-size:0.7rem;font-weight:700;color:#94a3b8;text-transform:uppercase;margin-bottom:6px;">Action Payload / Code</div>
+          <div class="cv-payload" id="cv-payload"></div>
         </div>
 
-        <!-- Telemetry Stream Logs -->
-        <div style="background:rgba(10,15,30,0.95);border:1px solid rgba(255,255,255,0.1);border-radius:16px;padding:20px;flex:1;display:flex;flex-direction:column;">
-          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
-            <span style="font-size:0.75rem;font-weight:800;color:#94a3b8;text-transform:uppercase;letter-spacing:0.05em;">Live Telemetry Stream</span>
-            <button onclick="clearLogs()" style="background:none;border:none;color:#c8e2eb;font-size:0.75rem;cursor:pointer;">Clear</button>
-          </div>
-          <div id="sim-log-terminal" style="font-family: var(--font-mono);font-size:0.78rem;color:#cbd5e1;line-height:1.5;overflow-y:auto;max-height:260px;display:flex;flex-direction:column;gap:6px;">
-            <div style="color:#c8e2eb;">[System initialized. Ready for execution.]</div>
-          </div>
+        <div class="cv-panel" style="flex:1;">
+          <h3><span>Action Sequence</span><span style="font-size:0.7rem;color:#64748b;">click any step</span></h3>
+          <div class="cv-steps-list" id="cv-steps-list"></div>
         </div>
+      </aside>
 
-      </div>
-
-    </div>
-
-      <!-- Module Navigation: Back on bottom left, Next module on bottom right -->
-    <nav class="py-modnav" id="py-modnav" aria-label="Module navigation">
-      <a href="index.html">
-        <span>&larr; Back</span>
-        <strong>CrewAI Hub</strong>
-      </a>
-      <a class="next" href="../langgraph/index.html" style="--mod-accent:#38bdf8;">
-        <span>Next module &rarr;</span>
-        <strong>LangGraph Agents</strong>
-      </a>
-    </nav>
+    </section>
 
   </main>
 
@@ -1118,103 +1078,8 @@
     </footer>
 
   <script src="../../assets/js/master-global-nav.js"></script>
+  <script src="crewai-visualizer.js"></script>
   <script>
-    let currentStep = -1;
-    const totalSteps = 5;
-    const stepsData = ["Crew Kicked Off with Inputs (topic, audience)","Manager Agent Delegates Research Task","Researcher Agent Uses Search Tool & Returns Findings","Writer Agent Drafts Report from Task Context","Manager Reviews Output -> Crew Returns Final Result"];
-    let isRunning = false;
-
-    function log(msg, color = '#cbd5e1') {
-      const term = document.getElementById('sim-log-terminal');
-      const time = new Date().toISOString().substring(11, 19);
-      const row = document.createElement('div');
-      row.style.color = color;
-      row.innerHTML = `<span style="color:#c8e2eb;">[${time}]</span> ${msg}`;
-      term.appendChild(row);
-      term.scrollTop = term.scrollHeight;
-    }
-
-    function clearLogs() {
-      document.getElementById('sim-log-terminal').innerHTML = '';
-    }
-
-    function setActiveStep(idx) {
-      for (let i = 0; i < totalSteps; i++) {
-        const el = document.getElementById('step-node-' + i);
-        if (!el) continue;
-        if (i < idx) {
-          el.style.background = 'rgba(16,185,129,0.12)';
-          el.style.borderColor = 'rgba(16,185,129,0.4)';
-          el.querySelector('.sim-step-num').style.background = '#10b981';
-          el.querySelector('.sim-step-num').style.color = '#fff';
-        } else if (i === idx) {
-          el.style.background = 'rgba(124,58,237,0.25)';
-          el.style.borderColor = '#7c3aed';
-          el.querySelector('.sim-step-num').style.background = '#7c3aed';
-          el.querySelector('.sim-step-num').style.color = '#fff';
-        } else {
-          el.style.background = 'rgba(255,255,255,0.03)';
-          el.style.borderColor = 'rgba(255,255,255,0.08)';
-          el.querySelector('.sim-step-num').style.background = 'rgba(255,255,255,0.08)';
-          el.querySelector('.sim-step-num').style.color = '#cbd5e1';
-        }
-      }
-    }
-
-    function stepSimulation() {
-      if (currentStep >= totalSteps - 1) {
-        resetSimulation();
-      }
-      currentStep++;
-      setActiveStep(currentStep);
-      document.getElementById('sim-status-badge').textContent = 'STEP ' + (currentStep + 1) + ' / ' + totalSteps;
-      document.getElementById('sim-status-badge').style.color = '#c084fc';
-
-      const latency = Math.floor(Math.random() * 45) + 12;
-      const throughput = Math.floor(Math.random() * 5000) + 1200;
-      document.getElementById('metric-latency').textContent = latency + ' ms';
-      document.getElementById('metric-throughput').textContent = throughput.toLocaleString() + ' req/s';
-      document.getElementById('metric-state').textContent = 'Step ' + (currentStep + 1);
-
-      log('Executing: <strong>' + stepsData[currentStep] + '</strong> (latency: ' + latency + 'ms)', '#38bdf8');
-    }
-
-    async function runSimulation() {
-      if (isRunning) return;
-      isRunning = true;
-      resetSimulation();
-      document.getElementById('sim-status-badge').textContent = 'EXECUTING PIPELINE...';
-      document.getElementById('sim-status-badge').style.color = '#10b981';
-      log('Starting automated end-to-end execution...', '#a855f7');
-
-      for (let i = 0; i < totalSteps; i++) {
-        currentStep = i;
-        setActiveStep(i);
-        const latency = Math.floor(Math.random() * 30) + 8;
-        document.getElementById('metric-latency').textContent = latency + ' ms';
-        document.getElementById('metric-throughput').textContent = (Math.floor(Math.random() * 4000) + 2000).toLocaleString() + ' req/s';
-        document.getElementById('metric-state').textContent = 'Active (0' + (i + 1) + ')';
-        log('Completed: ' + stepsData[i] + ' [' + latency + 'ms]', '#10b981');
-        await new Promise(r => setTimeout(r, 600));
-      }
-
-      document.getElementById('sim-status-badge').textContent = 'PIPELINE COMPLETED (OK)';
-      document.getElementById('metric-state').textContent = 'Verified (100%)';
-      log('Pipeline execution successfully finalized with zero faults.', '#34d399');
-      isRunning = false;
-    }
-
-    function resetSimulation() {
-      currentStep = -1;
-      setActiveStep(-1);
-      document.getElementById('sim-status-badge').textContent = 'IDLE / READY';
-      document.getElementById('sim-status-badge').style.color = '#38bdf8';
-      document.getElementById('metric-latency').textContent = '0 ms';
-      document.getElementById('metric-throughput').textContent = '0 req/s';
-      document.getElementById('metric-state').textContent = 'Clean';
-      log('Simulation reset to clean state.', '#94a3b8');
-    }
-
     if (window.lucide) {
       lucide.createIcons();
     }
