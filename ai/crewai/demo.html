@@ -782,17 +782,25 @@
 
     <!-- Hero -->
     <section class="cv-hero">
-      <div>
+      <div class="cv-hero-main">
         <div class="cv-hero-badges">
-          <span class="cv-pill">CrewAI MasterClass &bull; Pictorial Architecture Studio</span>
-          <span class="cv-pill live">8 Animated Visual Scenes</span>
+          <span class="cv-pill">CrewAI MasterClass &bull; Interactive Learning Lab</span>
+          <span class="cv-pill live">Beginner-Friendly &bull; 8 Guided Visual Lessons</span>
         </div>
         <h1>CrewAI Interactive Pictorial Dashboard</h1>
-        <p>Watch visually how CrewAI agents think, call tools, pass task context, run in parallel, delegate hierarchically, query RAG &amp; MCP, route Flows with HITL, and self-correct through Guardrails &amp; MLflow.</p>
+        <p>New to AI Agents? Watch step-by-step how a CrewAI team thinks, uses tools, shares work, checks its own mistakes, and asks a human for approval — in plain English or real Python code.</p>
       </div>
       <div class="cv-hero-actions">
+        <div class="cv-mode-switch" role="group" aria-label="Explanation mode">
+          <button type="button" class="cv-mode-btn active" id="cv-mode-beginner" data-mode="beginner" title="Plain English analogies and zero-jargon explanations">
+            &#127891; Beginner
+          </button>
+          <button type="button" class="cv-mode-btn" id="cv-mode-dev" data-mode="developer" title="CrewAI Python classes, decorators, and technical details">
+            &#128187; Developer
+          </button>
+        </div>
         <label class="cv-domain-select">
-          <span>Domain:</span>
+          <span>Example:</span>
           <select id="cv-domain" aria-label="Select industry domain">
             <option value="banking" selected>Banking</option>
             <option value="retail">Retail</option>
@@ -800,11 +808,44 @@
             <option value="education">Education</option>
           </select>
         </label>
+        <button type="button" class="cv-btn accent-outline" id="cv-glossary-btn">&#128214; Jargon Buster</button>
         <a href="index.html" class="cv-btn">&larr; CrewAI Roadmap</a>
       </div>
     </section>
 
+    <!-- Beginner Progress Strip -->
+    <section class="cv-progress-strip" aria-label="Learning progress">
+      <div class="cv-progress-info">
+        <span class="cv-progress-label">&#127919; Your Learning Journey</span>
+        <strong id="cv-progress-text">0 / 8 lessons explored &bull; 0 / 8 quick checks passed</strong>
+      </div>
+      <div class="cv-progress-track" aria-hidden="true">
+        <div class="cv-progress-fill" id="cv-progress-fill" style="width:0%"></div>
+      </div>
+      <button type="button" class="cv-link-btn" id="cv-reset-progress-btn" title="Reset your saved lesson progress">Reset Progress</button>
+    </section>
+
+    <!-- Start Here: 60-Second CrewAI Mental Model for Beginners -->
+    <section class="cv-primer" id="cv-primer" aria-label="CrewAI in 60 seconds">
+      <div class="cv-primer-head">
+        <div>
+          <span class="cv-eyebrow">START HERE &bull; CREWAI IN 60 SECONDS</span>
+          <h2>Think of CrewAI like running a real office team</h2>
+        </div>
+        <button type="button" class="cv-btn sm" id="cv-primer-toggle" aria-expanded="true">Hide Guide &#9652;</button>
+      </div>
+      <div class="cv-primer-body" id="cv-primer-body">
+        <p class="cv-primer-intro">Click any of the 5 building blocks below to see its everyday analogy and jump straight to the visual lesson that teaches it:</p>
+        <div class="cv-blocks-grid" id="cv-blocks-grid"></div>
+        <div class="cv-block-detail" id="cv-block-detail"></div>
+      </div>
+    </section>
+
     <!-- 8 Concept Scene Selector Tabs -->
+    <div class="cv-section-label">
+      <span>STEP-BY-STEP VISUAL LESSONS</span>
+      <span class="cv-hint-inline">Tip: Click any diagram box to inspect it &bull; Press <kbd>Space</kbd> to Play/Pause &bull; <kbd>&larr;</kbd> <kbd>&rarr;</kbd> to step</span>
+    </div>
     <nav class="cv-tabs" id="cv-tabs" aria-label="CrewAI visual concepts"></nav>
 
     <!-- Main 2-Column Visual Workspace -->
@@ -814,57 +855,209 @@
       <div class="cv-stage-card">
         <div class="cv-stage-bar">
           <div class="cv-stage-title">
-            <span class="cv-dot"></span>
+            <span class="cv-dot" id="cv-live-dot"></span>
             <div>
               <h2 id="cv-scene-title">Agent Anatomy &amp; ReAct Loop</h2>
               <div class="cv-stage-sub" id="cv-scene-sub">Interactive pictorial simulation</div>
             </div>
           </div>
           <div class="cv-controls">
-            <button type="button" class="cv-btn primary" id="cv-play-btn">&#9654; Play Animation</button>
-            <button type="button" class="cv-btn" id="cv-step-btn">&#9197; Step</button>
-            <button type="button" class="cv-btn danger" id="cv-reset-btn">&#8634; Reset</button>
-            <select id="cv-speed" class="cv-btn" aria-label="Playback speed" style="background:#0f172a;">
-              <option value="0.6">0.6x</option>
-              <option value="1" selected>1x</option>
-              <option value="1.8">1.8x</option>
+            <button type="button" class="cv-btn primary" id="cv-play-btn">&#9654; Play</button>
+            <button type="button" class="cv-btn" id="cv-prev-btn" title="Previous step (Left Arrow)">&#9198; Prev</button>
+            <button type="button" class="cv-btn" id="cv-step-btn" title="Next step (Right Arrow)">&#9197; Next</button>
+            <button type="button" class="cv-btn danger" id="cv-reset-btn" title="Restart this lesson">&#8634; Reset</button>
+            <select id="cv-speed" class="cv-btn cv-speed-select" aria-label="Playback speed">
+              <option value="0.6">0.6x Slow</option>
+              <option value="1" selected>1x Normal</option>
+              <option value="1.8">1.8x Fast</option>
             </select>
           </div>
         </div>
 
+        <!-- Beginner Analogy & Goal Banner -->
+        <div class="cv-analogy-bar" id="cv-analogy-bar"></div>
+
+        <!-- Extra Interactive Bar (Slider / HITL buttons / Guardrail toggle / Timing) -->
         <div class="cv-extra-bar" id="cv-extra-bar" hidden></div>
+
+        <!-- Thin Step Progress Bar -->
+        <div class="cv-step-progress" aria-hidden="true">
+          <div class="cv-step-progress-fill" id="cv-step-progress-fill" style="width:0%"></div>
+        </div>
 
         <div class="cv-canvas-wrap">
           <svg id="cv-svg" class="cv-svg" viewBox="0 0 960 450" role="img" aria-label="Pictorial CrewAI architecture diagram"></svg>
+          <div class="cv-canvas-hint">Click any glowing box to learn what it does</div>
         </div>
 
+        <!-- Clickable Node Explainer Card (appears when user clicks any SVG box) -->
+        <div class="cv-node-inspector" id="cv-node-inspector" hidden></div>
+
+        <!-- Step Narration Callout -->
         <div class="cv-callout">
           <span class="cv-step-badge" id="cv-step-badge">READY</span>
-          <div class="cv-callout-text" id="cv-callout-text">Click <strong>Play Animation</strong> to watch CrewAI agents in action.</div>
+          <div class="cv-callout-body">
+            <div class="cv-callout-text" id="cv-callout-text">Click <strong>Play</strong> to watch CrewAI agents in action.</div>
+            <div class="cv-callout-why" id="cv-callout-why"></div>
+          </div>
+        </div>
+
+        <!-- Lesson Navigation & Mini Quick Check -->
+        <div class="cv-lesson-footer">
+          <div class="cv-quiz-box" id="cv-quiz-box"></div>
+          <div class="cv-lesson-nav">
+            <button type="button" class="cv-btn" id="cv-prev-scene-btn">&larr; Previous Lesson</button>
+            <span class="cv-lesson-counter" id="cv-lesson-counter">Lesson 1 of 8</span>
+            <button type="button" class="cv-btn primary" id="cv-next-scene-btn">Next Lesson &rarr;</button>
+          </div>
         </div>
       </div>
 
       <!-- Right: Live Action & Payload Inspector -->
       <aside class="cv-side">
         <div class="cv-panel">
-          <h3><span>Live Action Inspector</span><span style="color:#34d399;font-size:0.7rem;">LIVE</span></h3>
+          <h3><span>Live Action Inspector</span><span class="cv-live-tag">LIVE</span></h3>
           <div class="cv-kv-grid">
-            <div class="cv-kv"><span>Active Actor</span><strong id="cv-kv-actor">Standby</strong></div>
-            <div class="cv-kv"><span>Current Action</span><strong id="cv-kv-action">Press Play</strong></div>
+            <div class="cv-kv"><span>Who Is Acting</span><strong id="cv-kv-actor">Standby</strong></div>
+            <div class="cv-kv"><span>What It's Doing</span><strong id="cv-kv-action">Press Play</strong></div>
           </div>
-          <div style="font-size:0.7rem;font-weight:700;color:#94a3b8;text-transform:uppercase;margin-bottom:6px;">Action Payload / Code</div>
+          <div class="cv-code-header">
+            <div class="cv-code-tabs" role="tablist">
+              <button type="button" class="cv-mini-tab active" id="cv-tab-plain" data-pane="plain">Plain English</button>
+              <button type="button" class="cv-mini-tab" id="cv-tab-code" data-pane="code">Python Code</button>
+            </div>
+            <button type="button" class="cv-copy-btn" id="cv-copy-payload" title="Copy snippet">&#128203; Copy</button>
+          </div>
           <div class="cv-payload" id="cv-payload"></div>
         </div>
 
-        <div class="cv-panel" style="flex:1;">
-          <h3><span>Action Sequence</span><span style="font-size:0.7rem;color:#64748b;">click any step</span></h3>
+        <div class="cv-panel cv-steps-panel">
+          <h3><span>Step-by-Step Story</span><span style="font-size:0.7rem;color:#94a3b8;">click any step</span></h3>
           <div class="cv-steps-list" id="cv-steps-list"></div>
         </div>
       </aside>
 
     </section>
 
+    <!-- Hands-On Beginner Playground: Build Your First Crew -->
+    <section class="cv-builder" id="cv-builder" aria-label="Build your first CrewAI team">
+      <div class="cv-builder-head">
+        <div>
+          <span class="cv-eyebrow">HANDS-ON SANDBOX &bull; NO SETUP REQUIRED</span>
+          <h2>Build Your First Crew &amp; Watch the Python Write Itself</h2>
+          <p>Toggle options on the left to assemble a real CrewAI team. Every toggle updates the visual blueprint and generates clean, beginner-commented Python code you can run right away.</p>
+        </div>
+        <div class="cv-builder-actions">
+          <button type="button" class="cv-btn primary" id="cv-builder-run">&#9654; Dry-Run My Crew</button>
+          <button type="button" class="cv-btn" id="cv-builder-copy">&#128203; Copy crew.py</button>
+        </div>
+      </div>
+
+      <div class="cv-builder-grid">
+        <!-- Left: Configuration Controls + Mini Visual Flow + Dry Run Log -->
+        <div class="cv-builder-controls">
+          <div class="cv-control-group">
+            <label class="cv-control-label">1. Pick a Team Style (Process)</label>
+            <div class="cv-choice-row" id="cv-builder-process">
+              <button type="button" class="cv-choice active" data-proc="sequential">
+                <strong>Sequential</strong>
+                <span>Step 1 &rarr; Step 2 &rarr; Step 3</span>
+              </button>
+              <button type="button" class="cv-choice" data-proc="parallel">
+                <strong>Parallel</strong>
+                <span>Workers run at once, then join</span>
+              </button>
+              <button type="button" class="cv-choice" data-proc="hierarchical">
+                <strong>Hierarchical</strong>
+                <span>Manager delegates &amp; reviews</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="cv-control-group">
+            <label class="cv-control-label">2. Add Beginner-Friendly Superpowers</label>
+            <div class="cv-toggle-grid">
+              <label class="cv-toggle-card">
+                <input type="checkbox" id="cb-tool" checked>
+                <div>
+                  <strong>&#128736;&#65039; Live Tool</strong>
+                  <span>Lets the agent fetch real data instead of guessing</span>
+                </div>
+              </label>
+              <label class="cv-toggle-card">
+                <input type="checkbox" id="cb-memory">
+                <div>
+                  <strong>&#129504; Team Memory</strong>
+                  <span>Remembers facts across steps &amp; past runs</span>
+                </div>
+              </label>
+              <label class="cv-toggle-card">
+                <input type="checkbox" id="cb-guardrail" checked>
+                <div>
+                  <strong>&#128737;&#65039; Safety Guardrail</strong>
+                  <span>Auto-checks output and retries if a rule fails</span>
+                </div>
+              </label>
+              <label class="cv-toggle-card">
+                <input type="checkbox" id="cb-hitl">
+                <div>
+                  <strong>&#128100; Human Approval (HITL)</strong>
+                  <span>Pauses so you can review before finalizing</span>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <div class="cv-control-group">
+            <label class="cv-control-label">3. Your Team Blueprint</label>
+            <div class="cv-blueprint" id="cv-builder-blueprint"></div>
+          </div>
+
+          <div class="cv-control-group">
+            <label class="cv-control-label">4. Simulated Dry-Run Output</label>
+            <div class="cv-sim-console" id="cv-builder-console">
+              <div class="cv-sim-empty">Click <strong>&#9654; Dry-Run My Crew</strong> above to watch your custom team execute step by step.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Live Generated Python Code -->
+        <div class="cv-builder-code-wrap">
+          <div class="cv-code-topbar">
+            <span>crew.py &mdash; Beginner-Commented CrewAI Code</span>
+            <span class="cv-code-badge" id="cv-builder-badge">Sequential &bull; 2 Agents</span>
+          </div>
+          <pre class="cv-builder-code"><code id="cv-builder-code"></code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cheat Sheet: When to Use What? -->
+    <section class="cv-cheatsheet" aria-label="Which CrewAI pattern should I use">
+      <div class="cv-cheatsheet-head">
+        <span class="cv-eyebrow">QUICK DECISION GUIDE</span>
+        <h2>Which CrewAI Pattern Should You Pick?</h2>
+      </div>
+      <div class="cv-cheat-grid" id="cv-cheat-grid"></div>
+    </section>
+
   </main>
+
+  <!-- Beginner Jargon Buster / Glossary Drawer -->
+  <div class="cv-drawer-backdrop" id="cv-glossary-backdrop" hidden></div>
+  <aside class="cv-drawer" id="cv-glossary-drawer" aria-label="CrewAI Jargon Buster Glossary" hidden>
+    <div class="cv-drawer-head">
+      <div>
+        <span class="cv-eyebrow">JARGON BUSTER</span>
+        <h3>CrewAI Terms in Plain English</h3>
+      </div>
+      <button type="button" class="cv-btn sm" id="cv-glossary-close" aria-label="Close glossary">&times; Close</button>
+    </div>
+    <div class="cv-drawer-search">
+      <input type="search" id="cv-glossary-search" placeholder="Search a term (e.g. Agent, ReAct, RAG, HITL, Flow)..." aria-label="Search glossary terms">
+    </div>
+    <div class="cv-glossary-list" id="cv-glossary-list"></div>
+  </aside>
 
   <!-- Master Footer -->
   <footer class="site-footer">
