@@ -92,6 +92,54 @@
 .cv-extra-bar[hidden] { display: none; }
 .cv-extra-bar input[type="range"] { width: 180px; accent-color: #f97316; cursor: pointer; }
 .cv-extra-bar strong { color: #fff; font-family: var(--font-mono); }
+.cv-pill-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.cv-chip-btn {
+  padding: 5px 11px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; cursor: pointer;
+  background: #1e293b; color: #e2e8f0; border: 1px solid rgba(148,163,184,0.35); transition: all .16s ease;
+}
+.cv-chip-btn:hover { border-color: #fb923c; color: #fff; background: #293852; }
+.cv-chip-btn.active {
+  background: linear-gradient(135deg, #ea580c, #c2410c); border-color: #fdba74; color: #fff;
+  box-shadow: 0 4px 12px rgba(234,88,12,0.4);
+}
+.cv-toggle-label {
+  display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 8px;
+  background: #0f172a; border: 1px solid rgba(148,163,184,0.3); color: #f8fafc; font-size: 0.78rem;
+  font-weight: 700; cursor: pointer; user-select: none;
+}
+.cv-toggle-label input { accent-color: #f97316; cursor: pointer; width: 14px; height: 14px; }
+.cv-toggle-label.on { border-color: #34d399; background: rgba(16,185,129,0.14); color: #6ee7b7; }
+
+/* Interactive Concept Lab (Modules 00 & 01) */
+.cv-lab {
+  padding: 14px 18px; background: rgba(15,23,42,0.96);
+  border-top: 1px solid rgba(249,115,22,0.28);
+  display: grid; grid-template-columns: 1.05fr 1fr; gap: 14px; align-items: stretch;
+}
+.cv-lab[hidden] { display: none; }
+@media (max-width: 820px) { .cv-lab { grid-template-columns: 1fr; } }
+.cv-lab-card {
+  background: rgba(2,6,23,0.72); border: 1px solid rgba(148,163,184,0.2);
+  border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px;
+}
+.cv-lab-card h4 {
+  margin: 0; font-size: 0.78rem; font-weight: 800; text-transform: uppercase;
+  letter-spacing: 0.05em; color: #fdba74; display: flex; align-items: center; justify-content: space-between;
+}
+.cv-lab-desc { margin: 0; font-size: 0.83rem; color: #cbd5e1; line-height: 1.45; }
+.cv-lab-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.cv-lab-output {
+  font-family: var(--font-mono), monospace; font-size: 0.77rem; line-height: 1.48;
+  padding: 10px 12px; border-radius: 9px; background: #0b1222;
+  border: 1px solid rgba(56,189,248,0.28); color: #e2e8f0; white-space: pre-wrap; flex: 1;
+}
+.cv-lab-output.ok { border-color: rgba(52,211,153,0.5); background: rgba(6,78,59,0.22); color: #d1fae5; }
+.cv-lab-output.warn { border-color: rgba(248,113,113,0.55); background: rgba(127,29,29,0.24); color: #fecaca; }
+.cv-score-pill {
+  font-size: 0.7rem; font-weight: 800; padding: 2px 8px; border-radius: 999px;
+  background: rgba(52,211,153,0.18); color: #6ee7b7; border: 1px solid rgba(52,211,153,0.45);
+}
+.cv-score-pill.warn { background: rgba(248,113,113,0.18); color: #fca5a5; border-color: rgba(248,113,113,0.45); }
 
 /* SVG Pictorial Canvas */
 .cv-canvas-wrap {
@@ -128,8 +176,16 @@
 .cv-node-g.dim { opacity: 0.35; }
 .cv-node-badge { font-size: 9.5px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; font-family: Inter, system-ui, sans-serif; }
 .cv-node-title { font-size: 13.5px; font-weight: 800; fill: #f8fafc; font-family: Inter, system-ui, sans-serif; }
-.cv-node-sub { font-size: 11px; fill: #94a3b8; font-family: Inter, system-ui, sans-serif; }
+.cv-node-sub { font-size: 11px; fill: #cbd5e1; font-family: Inter, system-ui, sans-serif; }
 .cv-node-status { font-size: 10px; font-weight: 800; font-family: var(--font-mono), monospace; }
+
+/* Override master-global-layout.css svg text { fill: revert !important } which turned #38bdf8/#34d399 black */
+svg.cv-svg text.cv-node-badge { fill: var(--nc, #fdba74) !important; }
+svg.cv-svg text.cv-node-title { fill: #f8fafc !important; }
+svg.cv-svg text.cv-node-sub { fill: #cbd5e1 !important; }
+svg.cv-svg text.cv-node-status { fill: var(--st, #94a3b8) !important; }
+svg.cv-svg text.cv-edge-label { fill: #cbd5e1 !important; }
+svg.cv-svg text.cv-edge-label.active { fill: #fde047 !important; }
 
 /* Animated Data Packet */
 .cv-packet { pointer-events: none; transition: opacity .2s; }
